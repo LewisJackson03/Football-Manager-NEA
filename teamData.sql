@@ -10,7 +10,7 @@ INSERT INTO [dbo].[PremTeams]
 VALUES 
      ('Arsenal', 'Emirates Stadium', 'London, England'),
      ('Aston Villa', 'Villa Park', 'Birmingham, England'),
-     ('Bounemouth', 'Vitality Stadium', 'Bournemouth, England'),
+     ('Bournemouth', 'Vitality Stadium', 'Bournemouth, England'),
      ('Brentford', 'Brenford Community Stadium', 'London, England'),
      ('Brighton & Hove Albion', 'The Amex', 'Brighton, England'),
      ('Chelsea', 'Stamford Bridge', 'London, England'),
