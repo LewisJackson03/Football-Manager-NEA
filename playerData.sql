@@ -1,3 +1,36 @@
+CREATE TABLE [dbo].[PremTeams] (
+    [TeamID] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [TeamName] [nvarchar] (200) NOT NULL,
+    [Stadium] [nvarchar] (200) NOT NULL,
+    [Location] [nvarchar] (200) NOT NULL
+);
+
+INSERT INTO [dbo].[PremTeams]
+    ([TeamName], [Stadium], [Location])
+VALUES 
+     ('Arsenal', 'Emirates Stadium', 'London, England'),
+     ('Aston Villa', 'Villa Park', 'Birmingham, England'),
+     ('Bounemouth', 'Vitality Stadium', 'Bournemouth, England'),
+     ('Brentford', 'Brenford Community Stadium', 'London, England'),
+     ('Brighton & Hove Albion', 'The Amex', 'Brighton, England'),
+     ('Chelsea', 'Stamford Bridge', 'London, England'),
+     ('Coventry City', 'Coventry Building Society Area', 'Coventry, England'),
+     ('Crystal Palace', 'Selhurt Park', 'London, England'),
+     ('Everton', 'Hill Dickinson Stadium', 'Liverpool, England'),
+     ('Fulham', 'Craven Cottage', 'London, England'),
+     ('Hull City', 'MKM Stadium', 'Kingston upon Hull, England'),
+     ('Ipswich Town', 'Portman Road', 'Ipswich, England'),
+     ('Leeds United', 'Elland Road', 'Leeds, England'),
+     ('Liverpool', 'Anfield', ' Livepool, England'),
+     ('Manchester City', 'Etihad Stadium', 'Manchester, England'),
+     ('Manchester United', 'Old Trafford', 'Manchester, England'),
+     ('Newcastle United', 'St James'' Park', 'Newcatle, England'),
+     ('Nottingham Forest', 'City Ground', 'Nottingham, England'),
+     ('Sunderland', 'Stadium of Light', 'Sunderland, England'),
+     ('Tottenham Hotspur', 'Tottenham Hotspur stadium', 'London, England')
+;
+
+
 CREATE TABLE [dbo].[Players] (
     [PlayerID] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY,
     [PlayerName] [nvarchar] (200) NOT NULL,
@@ -7,7 +40,7 @@ CREATE TABLE [dbo].[Players] (
 );
 
 INSERT INTO [dbo].[Players] 
-    ([PlayerName], [PlayerRating], [TeamID])
+    ([PlayerName], [PlayerRating], [PlayerPosition], [TeamID])
 VALUES
     ("Benjamin White", 81, "RB", 1),
     ("Bruno Guimarães", 86, "CM", 1),
@@ -402,7 +435,7 @@ VALUES
     ("Sean Longstaff", 76, "CM", 13),
     ("Tarik Muharemović", 75, "CB", 13),
     ("Wilfried Gnonto", 74, "LW", 13),
-     ("Alisson", 87, "GK", 14),
+    ("Alisson", 87, "GK", 14),
     ("Alexis Mac Allister", 84, "CM", 14),
     ("Alexander Isak", 86, "ST", 14),
     ("Calvin Ramsay", 65, "RB", 14),
@@ -434,7 +467,7 @@ VALUES
     ("Virgil van Dijk", 88, "CB", 14),
     ("Vítězslav Jaroš", 72, "GK", 14),
     ("Wataru Endo", 78, "CDM", 14),
-     ("Abdukodir Khusanov", 82, "CB", 15),
+    ("Abdukodir Khusanov", 82, "CB", 15),
     ("Antoine Semenyo", 85, "RW", 15),
     ("Claudio Echeverri", 73, "CAM", 15),
     ("Elliot Anderson", 84, "CDM", 15),
@@ -498,7 +531,7 @@ VALUES
     ("Tom Heaton", 67, "GK", 16),
     ("Tyler Fletcher", 65, "CM", 16),
     ("Youri Tielemans", 85, "CM", 16),
-        ("Aidan Harris", 59, "GK", 17),
+    ("Aidan Harris", 59, "GK", 17),
     ("Aladji Bamba", 72, "CM", 17),
     ("Amar Dedić", 76, "RB", 17),
     ("Anthony Elanga", 79, "RW", 17),
@@ -554,7 +587,7 @@ VALUES
     ("Tyler Bindon", 70, "CB", 18),
     ("Xaver Schlager", 78, "CDM", 18),
     ("Zach Abbott", 63, "CB", 18),
- ("Abdoullah Ba", 65, "RW", 19),
+    ("Abdoullah Ba", 65, "RW", 19),
     ("Ajibola Alese", 66, "LB", 19),
     ("Alan Browne", 72, "CM", 19),
     ("Brian Brobbey", 78, "ST", 19),

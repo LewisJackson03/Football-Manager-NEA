@@ -28,6 +28,4 @@ VALUES
      ('Nottingham Forest', 'City Ground', 'Nottingham, England'),
      ('Sunderland', 'Stadium of Light', 'Sunderland, England'),
      ('Tottenham Hotspur', 'Tottenham Hotspur stadium', 'London, England')
-
-"""SELECT * 
-FROM [dbo].[PremTeams];"""
+;
