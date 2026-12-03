@@ -1,0 +1,31 @@
+import tkinter as tk
+
+# Create main window
+root = tk.Tk()
+
+# Window title
+root.title("Football Manager")
+
+# Window dimensions
+root.geometry("800x500")
+
+# Add a heading
+title = tk.Label(
+    root,
+    text="Football Manager",
+    font=("Arial", 24, "bold")
+)
+
+title.pack(pady=30)
+
+# Add a button
+button = tk.Button(
+    root,
+    text="Start Game",
+    font=("Arial", 14)
+)
+
+button.pack()
+
+# Run application
+root.mainloop()
