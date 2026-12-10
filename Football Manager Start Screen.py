@@ -3,25 +3,35 @@ from PIL import Image, ImageTk
 
 
 root = tk.Tk()
-
-image = Image.open("stadium2.png")
-image = image.resize((800, 500))
-
-# Convert image
-background_image = ImageTk.PhotoImage(image)
-
-# Display background
-background = tk.Label(root, image=background_image)
-background.place(x=0, y=0, relwidth=1, relheight=1)
-
-
-
 root.title("Football Manager")
 root.geometry("800x500")
 root.configure(bg="#10002B")
 
+
+
+
+start_page =tk.Frame(root)
+image = Image.open("stadium2.png")
+image = image.resize((800, 500))
+background_image = ImageTk.PhotoImage(image)
+background = tk.Label(start_page, image=background_image)
+background.place(x=0, y=0, relwidth=1, relheight=1)
+background.lower()
+
+account_page = tk.Frame(root,bg="#180B6D")
+login_page = tk.Frame(root,bg="#180B6D")
+register_page = tk.Frame(root,bg="#180B6D")
+
+def show_page(page):
+    start_page.place_forget()
+    account_page.place_forget()
+    login_page.place_forget()
+    register_page.place_forget()
+    page.place (x=0., y =0., relwidth = 1, relheight=1)
+    page.lift()
+
 title = tk.Label(
-    root,
+    start_page,
     text="Football Manager",
     font=("Tahoma", 30, "bold"),
     bg="#180B6D",
@@ -30,7 +40,7 @@ title = tk.Label(
 title.place(relx=0.5, rely=0.30, anchor="center")
 
 subtitle = tk.Label(
-    root,
+    start_page,
     text="The Pitch Is Yours, Make History",
     font=("New Times Roman", 12, "bold"),
     bg="#180B6D",
@@ -38,19 +48,140 @@ subtitle = tk.Label(
 )
 subtitle.place(relx=0.5, rely=0.39, anchor="center")
 
-
-
 button = tk.Button(
-    root,
+    start_page,
     text="Start Game",
     font=("Tahoma", 14),
     bg="#180080",
-    fg="#FFFFFF",
-    activebackground="#7B2CBF",
-    activeforeground="#180080"
+    fg="white",
+    command=lambda: show_page(account_page)
 )
 button.place(relx=0.5, rely=0.55, anchor="center")
 
+welcome = tk.Label(
+    account_page,
+    text="Welcome to Football Manager",
+    font=("Tahoma", 27, "bold"),
+    bg="#180B6D",
+    fg="white"
+)
 
+account_subtitle = tk.Label(
+    account_page,
+    text= "select an option to continue",
+    font = ("Tahoma", 12),
+    bg="#180B6D",
+    fg="white"
+)
+
+login_button = tk.Button(
+    account_page,
+    text=("Log In"),
+    font=("Tahoma", 14),
+    width = 20,
+    bg="#180B6D",
+    fg="white",
+    command=lambda: show_page(login_page)
+)
+
+register_button = tk.Button(
+    account_page,
+    text="Create Account",
+    font=("Tahoma", 14),
+    width=18,
+    bg="#180080",
+    fg="white",
+    command=lambda: show_page(register_page)
+)
+
+back_button = tk.Button(
+    account_page,
+    text="Back",
+    font =("Tahoma", 14),
+    bg="#180080",
+    fg="white"
+)
+
+welcome.pack(pady=30)
+account_subtitle.pack(pady=10)
+login_button.pack(pady=10)
+register_button.pack(pady=10)
+back_button.pack(pady=20)
+
+tk.Label(
+    login_page,
+    text="Log in",
+    font =("Tahoma", 27, "bold"),
+    bg="#180B6D",
+    fg = "white"
+)
+
+tk.Label(
+    login_page,
+    text= "Email",
+    bg="#180B6D",
+    fg="white"
+)
+
+tk.Label(
+    login_page,
+    text="Password",
+    bg="#180B6D",
+    fg="white"
+)
+
+tk.Button(
+    login_page,
+    text="Log In",
+    font=("Tahoma", 12),
+    bg="#180B6D",
+    fg="white"
+)
+tk.Button(
+    login_page,
+    text="back",
+    bg="#180B6D",
+    fg="white",
+    command=lambda: show_page(account_page)
+)
+register_page = tk.Frame(root, bg="#180B6D")
+
+tk.Label(
+    register_page,
+    text="Create Account",
+    font=("Tahoma", 27, "bold"),
+     bg="#180B6D",
+    fg="white"
+)
+
+tk.Label(
+    register_page,
+    text="Email",
+     bg="#180B6D",
+    fg="white"
+)
+tk.Label(
+    register_page,
+    text="Password",
+     bg="#180B6D",
+    fg="white"
+)
+
+tk.Button(
+    register_page,
+    text="Create Account",
+    font=("Tahomba", 12),
+     bg="#180B6D",
+    fg="white"
+)
+
+tk.Button(
+    register_page,
+    text="Back",
+     bg="#180B6D",
+    fg="white",
+    command=lambda:show_page(account_page)
+)
+show_page(start_page)
 root.mainloop()
 
