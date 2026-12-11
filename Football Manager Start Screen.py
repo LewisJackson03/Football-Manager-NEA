@@ -4,7 +4,7 @@ from PIL import Image, ImageTk
 
 root = tk.Tk()
 root.title("Football Manager")
-root.geometry("800x500")
+root.geometry("1960x1080")
 root.configure(bg="#10002B")
 
 
@@ -12,7 +12,7 @@ root.configure(bg="#10002B")
 
 start_page =tk.Frame(root)
 image = Image.open("stadium2.png")
-image = image.resize((800, 500))
+image = image.resize((1960, 1080))
 background_image = ImageTk.PhotoImage(image)
 background = tk.Label(start_page, image=background_image)
 background.place(x=0, y=0, relwidth=1, relheight=1)
@@ -99,7 +99,8 @@ back_button = tk.Button(
     text="Back",
     font =("Tahoma", 14),
     bg="#180080",
-    fg="white"
+    fg="white",
+    command=lambda: show_page(start_page)
 )
 
 welcome.pack(pady=30)
@@ -114,21 +115,36 @@ tk.Label(
     font =("Tahoma", 27, "bold"),
     bg="#180B6D",
     fg = "white"
-)
+).place(relx=0.5, rely=0.25, anchor ="center")
 
 tk.Label(
     login_page,
     text= "Email",
     bg="#180B6D",
     fg="white"
-)
+).place (relx=0.5, rely=0.35, anchor ="center")
+
+email_entry = tk.Entry(
+    login_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="*"
+).place(relx=0.5, rely=0.4, anchor = "center")
+
 
 tk.Label(
     login_page,
     text="Password",
     bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.5, anchor ="center")
+
+password_entry = tk.Entry(
+    login_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="*"
+).place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     login_page,
@@ -136,14 +152,17 @@ tk.Button(
     font=("Tahoma", 12),
     bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.6, anchor ="center")
+
+
 tk.Button(
     login_page,
     text="back",
     bg="#180B6D",
     fg="white",
     command=lambda: show_page(account_page)
-)
+).place(relx=0.5, rely=0.7, anchor ="center")
+
 register_page = tk.Frame(root, bg="#180B6D")
 
 tk.Label(
