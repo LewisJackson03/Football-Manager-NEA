@@ -1,36 +1,81 @@
+
 import tkinter as tk
 from PIL import Image, ImageTk
+from tkinter import messagebox
+import json
+import os
+import re
 
+user_file= "user.json"
+def load_users():
+    if os.path.exists(user_file):
+        with open (user_file, 'r') as f:
+            return json.load(f)
+    return{}
+
+def save_users(users):
+        with open(user_file, 'w') as f:
+            json.dump(users, f, indent=4)
+
+def create_account():
+    email = email_entry2.get()
+    password = password_entry2.get()
+    if email == "" or password == "":
+        messagebox.showerror("Please fill in email and password")
+        return
+    users = load_users
+    if email in users:
+        messagebox.showererror("Email has already been used")
+        return
+    users[email] = {
+        "email": email,
+        "password": password
+    }
+
+    save_users(users)
+    messagebox.showinfo("Account created")
+    email_entry2.delete(0, tk.END)
+    password_entry2.delete(0, tk.END)
 
 root = tk.Tk()
-
-image = Image.open("stadium2.png")
-image = image.resize((800, 400))
-
-# Convert image
-background_image = ImageTk.PhotoImage(image)
-
-# Display background
-background = tk.Label(root, image=background_image)
-background.place(x=0, y=0, relwidth=1, relheight=1)
-
-
-
 root.title("Football Manager")
-root.geometry("800x500")
+root.geometry("1960x1080")
 root.configure(bg="#10002B")
 
+
+
+
+start_page =tk.Frame(root)
+image = Image.open("stadium2.png")
+image = image.resize((1960, 1080))
+background_image = ImageTk.PhotoImage(image)
+background = tk.Label(start_page, image=background_image)
+background.place(x=0, y=0, relwidth=1, relheight=1)
+background.lower()
+
+account_page = tk.Frame(root,bg="#180B6D")
+login_page = tk.Frame(root,bg="#180B6D")
+register_page = tk.Frame(root,bg="#180B6D")
+
+def show_page(page):
+    start_page.place_forget()
+    account_page.place_forget()
+    login_page.place_forget()
+    register_page.place_forget()
+    page.place (x=0., y =0., relwidth = 1, relheight=1)
+    page.lift()
+
 title = tk.Label(
-    root,
+    start_page,
     text="Football Manager",
-    font=("Tahoma", 30, "bold"),
+    font=("Tahoma", 75, "bold"),
     bg="#180B6D",
     fg="white"
 )
 title.place(relx=0.5, rely=0.30, anchor="center")
 
 subtitle = tk.Label(
-    root,
+    start_page,
     text="The Pitch Is Yours, Make History",
     font=("New Times Roman", 12, "bold"),
     bg="#180B6D",
@@ -38,101 +83,42 @@ subtitle = tk.Label(
 )
 subtitle.place(relx=0.5, rely=0.39, anchor="center")
 
-
-
 button = tk.Button(
-    root,
+    start_page,
     text="Start Game",
     font=("Tahoma", 14),
     bg="#180080",
-    fg="#FFFFFF",
-    activebackground="#7B2CBF",
-    activeforeground="#180080"
+    fg="white",
+    command=lambda: show_page(account_page)
 )
 button.place(relx=0.5, rely=0.55, anchor="center")
 
-start_page = tk.Frame(root, bg="#180B6D")
-account_page = tk.Frame(root, bg="#180B6D")
-
-def show_page(page):
-    start_page.place_forget()
-    account_page.place_forget()
-    login_page.place_forget()
-    register_page.place_forget()
-
-    page.place(relx=0.5, rely=0.5, anchor="center")
-    page.lift()
-
-
-# -------------------------
-# START PAGE
-# -------------------------
-
-title = tk.Label(
-    start_page,
-    text="Football Manager",
-    font=("Tahoma", 30, "bold"),
-    bg="#180B6D",
-    fg="white"
-)
-title.pack(pady=(35, 10))
-
-subtitle = tk.Label(
-    start_page,
-    text="The Pitch Is Yours, Make History",
-    font=("Times New Roman", 12, "bold"),
-    bg="#180B6D",
-    fg="#C77DFF"
-)
-subtitle.pack(pady=10)
-
-button = tk.Button(
-    start_page,
-    text="Start Game",
-    font=("Tahoma", 14),
-    bg="#180080",
-    fg="white",
-    activebackground="#7B2CBF",
-    activeforeground="#180080",
-    command=lambda: show_page(account_page)
-)
-button.pack(pady=30)
-
-
-# -------------------------
-# ACCOUNT PAGE
-# -------------------------
-
 welcome = tk.Label(
     account_page,
-    text="Welcome Manager",
+    text="Welcome to Football Manager",
     font=("Tahoma", 27, "bold"),
     bg="#180B6D",
     fg="white"
-)
-welcome.pack(pady=(35, 10))
+).place(relx=0.5, rely=0.25, anchor="center")
+
 
 account_subtitle = tk.Label(
     account_page,
-    text="Ready to build your legacy?",
-    font=("Tahoma", 12),
+    text= "select an option to continue",
+    font = ("Tahoma", 12),
     bg="#180B6D",
-    fg="#C77DFF"
-)
-account_subtitle.pack(pady=10)
-
+    fg="white"
+).place(relx=0.5, rely=0.3, anchor="center")
 
 login_button = tk.Button(
     account_page,
-    text="Log In",
+    text=("Log In"),
     font=("Tahoma", 14),
-    width=18,
-    bg="#180080",
+    width = 20,
+    bg="#180B6D",
     fg="white",
     command=lambda: show_page(login_page)
-)
-login_button.pack(pady=15)
-
+).place(relx=0.5, rely=0.4, anchor="center")
 
 register_button = tk.Button(
     account_page,
@@ -142,124 +128,128 @@ register_button = tk.Button(
     bg="#180080",
     fg="white",
     command=lambda: show_page(register_page)
-)
-register_button.pack(pady=10)
-
+).place(relx=0.5, rely=0.5, anchor="center")
 
 back_button = tk.Button(
     account_page,
     text="Back",
-    font=("Tahoma", 10),
-    bg="#7B2CBF",
+    font =("Tahoma", 14),
+    bg="#180080",
     fg="white",
     command=lambda: show_page(start_page)
+).place(relx=0.5, rely=0.6, anchor="center")
+
+
+tk.Label(
+    login_page,
+    text="Log in",
+    font =("Tahoma", 27, "bold"),
+    bg="#180B6D",
+    fg = "white"
+).place(relx=0.5, rely=0.25, anchor ="center")
+
+tk.Label(
+    login_page,
+    text= "Email",
+    bg="#180B6D",
+    fg="white"
+).place (relx=0.5, rely=0.35, anchor ="center")
+
+email_entry = tk.Entry(
+    login_page,
+    font=("Tahoma", 14),
+    width=25,
+    show=""
 )
-back_button.pack(pady=15)
-
-
-# -------------------------
-# LOGIN PAGE
-# -------------------------
-
-login_page = tk.Frame(root, bg="#180B6D")
-
-tk.Label(
-    login_page,
-    text="Log In",
-    font=("Tahoma", 27, "bold"),
-    bg="#180B6D",
-    fg="white"
-).pack(pady=20)
-
-tk.Label(
-    login_page,
-    text="Email Address",
-    bg="#180B6D",
-    fg="white"
-).pack()
-
-login_email = tk.Entry(login_page, font=("Tahoma", 13))
-login_email.pack(pady=8)
+email_entry.place(relx=0.5, rely=0.4, anchor = "center")
 
 tk.Label(
     login_page,
     text="Password",
     bg="#180B6D",
     fg="white"
-).pack()
+).place(relx=0.5, rely=0.5, anchor ="center")
 
-login_password = tk.Entry(login_page, font=("Tahoma", 13), show="*")
-login_password.pack(pady=8)
+password_entry = tk.Entry(
+    login_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="*"
+).place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     login_page,
     text="Log In",
     font=("Tahoma", 12),
-    bg="#180080",
+    bg="#180B6D",
     fg="white"
-).pack(pady=15)
+).place(relx=0.5, rely=0.6, anchor ="center")
+
 
 tk.Button(
     login_page,
-    text="Back",
-    bg="#7B2CBF",
+    text="back",
+    bg="#180B6D",
     fg="white",
     command=lambda: show_page(account_page)
-).pack()
-
-
-# -------------------------
-# REGISTER PAGE
-# -------------------------
+).place(relx=0.5, rely=0.7, anchor ="center")
 
 register_page = tk.Frame(root, bg="#180B6D")
 
-"""tk.Label(
+tk.Label(
     register_page,
     text="Create Account",
     font=("Tahoma", 27, "bold"),
-    bg="#180B6D",
+     bg="#180B6D",
     fg="white"
-).pack(pady=20)
+).place(relx=0.5, rely=0.25, anchor ="center")
 
 tk.Label(
     register_page,
-    text="Email Address",
-    bg="#180B6D",
+    text="Email",
+     bg="#180B6D",
     fg="white"
-).pack()
+).place (relx=0.5, rely=0.35, anchor ="center")
 
-register_email = tk.Entry(register_page, font=("Tahoma", 13))
-register_email.pack(pady=8)
+email_entry2 = tk.Entry(
+    register_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="",
+)
+email_entry2.place(relx=0.5, rely=0.4, anchor = "center")
 
 tk.Label(
     register_page,
     text="Password",
-    bg="#180B6D",
+     bg="#180B6D",
     fg="white"
-).pack()
+).place(relx=0.5, rely=0.5, anchor ="center")
 
-register_password = tk.Entry(register_page, font=("Tahoma", 13), show="*")
-register_password.pack(pady=8)
+password_entry2 = tk.Entry(
+    register_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="*",
+)
+password_entry2.place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     register_page,
     text="Create Account",
-    font=("Tahoma", 12),
-    bg="#180080",
-    fg="white"
-).pack(pady=15)
+    font=("Tahomba", 12),
+     bg="#180B6D",
+    fg="white",
+    command = create_account
+).place(relx=0.5, rely=0.65, anchor = "center")
 
 tk.Button(
     register_page,
     text="Back",
-    bg="#7B2CBF",
+     bg="#180B6D",
     fg="white",
-    command=lambda: show_page(account_page)
-).pack()
-
-
-# Start on homepage
-show_page(start_page)"""
+    command=lambda:show_page(account_page)
+).place(relx=0.5, rely=0.7, anchor ="center")
+show_page(start_page)
 root.mainloop()
 

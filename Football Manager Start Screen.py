@@ -33,7 +33,7 @@ def show_page(page):
 title = tk.Label(
     start_page,
     text="Football Manager",
-    font=("Tahoma", 30, "bold"),
+    font=("Tahoma", 75, "bold"),
     bg="#180B6D",
     fg="white"
 )
@@ -64,7 +64,8 @@ welcome = tk.Label(
     font=("Tahoma", 27, "bold"),
     bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.25, anchor="center")
+
 
 account_subtitle = tk.Label(
     account_page,
@@ -72,7 +73,7 @@ account_subtitle = tk.Label(
     font = ("Tahoma", 12),
     bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.3, anchor="center")
 
 login_button = tk.Button(
     account_page,
@@ -82,7 +83,7 @@ login_button = tk.Button(
     bg="#180B6D",
     fg="white",
     command=lambda: show_page(login_page)
-)
+).place(relx=0.5, rely=0.4, anchor="center")
 
 register_button = tk.Button(
     account_page,
@@ -92,7 +93,7 @@ register_button = tk.Button(
     bg="#180080",
     fg="white",
     command=lambda: show_page(register_page)
-)
+).place(relx=0.5, rely=0.5, anchor="center")
 
 back_button = tk.Button(
     account_page,
@@ -101,13 +102,8 @@ back_button = tk.Button(
     bg="#180080",
     fg="white",
     command=lambda: show_page(start_page)
-)
+).place(relx=0.5, rely=0.6, anchor="center")
 
-welcome.pack(pady=30)
-account_subtitle.pack(pady=10)
-login_button.pack(pady=10)
-register_button.pack(pady=10)
-back_button.pack(pady=20)
 
 tk.Label(
     login_page,
@@ -128,7 +124,7 @@ email_entry = tk.Entry(
     login_page,
     font=("Tahoma", 14),
     width=25,
-    show="*"
+    show=""
 ).place(relx=0.5, rely=0.4, anchor = "center")
 
 
@@ -171,20 +167,35 @@ tk.Label(
     font=("Tahoma", 27, "bold"),
      bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.25, anchor ="center")
 
 tk.Label(
     register_page,
     text="Email",
      bg="#180B6D",
     fg="white"
-)
+).place (relx=0.5, rely=0.35, anchor ="center")
+
+email_entry2 = tk.Entry(
+    register_page,
+    font=("Tahoma", 14),
+    width=25,
+    show=""
+).place(relx=0.5, rely=0.4, anchor = "center")
+
 tk.Label(
     register_page,
     text="Password",
      bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.5, anchor ="center")
+
+password_entry2 = tk.Entry(
+    register_page,
+    font=("Tahoma", 14),
+    width=25,
+    show="*"
+).place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     register_page,
@@ -192,7 +203,7 @@ tk.Button(
     font=("Tahomba", 12),
      bg="#180B6D",
     fg="white"
-)
+).place(relx=0.5, rely=0.65, anchor = "center")
 
 tk.Button(
     register_page,
@@ -200,7 +211,7 @@ tk.Button(
      bg="#180B6D",
     fg="white",
     command=lambda:show_page(account_page)
-)
+).place(relx=0.5, rely=0.7, anchor ="center")
 show_page(start_page)
 root.mainloop()
 
