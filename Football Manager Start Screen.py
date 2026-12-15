@@ -1,7 +1,60 @@
 import tkinter as tk
 from PIL import Image, ImageTk
+from tkinter import messagebox
+import json
+import os
+
+user_file= "user.json"
+def load_users():
+    if os.path.exists(user_file):
+        with open (user_file, 'r') as f:
+            return json.load(f)
+    return{}
+
+def save_users(users):
+        with open(user_file, 'w') as f:
+            json.dump(users, f, indent=4)
+
+def create_account():
+    email = email_entry2.get()
+    password = password_entry2.get()
+    if email == "" or password == "":
+        messagebox.showerror("Error", "Please fill in email and password")
+        return
+    users = load_users()
+    if email in users:
+        messagebox.showererror("Error", "Email has already been used")
+        return
+    users[email] = {
+        "email": email,
+        "password": password
+    }
+    save_users(users)
+    messagebox.showinfo("Success", "Account created")
+    email_entry2.delete(0, tk.END)
+    password_entry2.delete(0, tk.END)
 
 
+def login():
+    email = email_entry.get()
+    password = password_entry.get()
+    if email == "" or password == "":
+        messagebox.showerror("Error", "Please enter an email and password")
+        return
+    users = load_users()
+
+    if email in users:
+        if users[email]["password"] == password:
+            messagebox.showinfo("logged in", "Login successful")
+            email_entry.delete(0, tk.END)
+            password_entry.delete(0, tk.END)
+            return
+        else:
+            messagebox.showerror("Error", "Incorrect Password")
+    else:
+        messagebox.showerror("Error", "Account with email doesn't exist")
+
+ 
 root = tk.Tk()
 root.title("Football Manager")
 root.geometry("1960x1080")
@@ -125,7 +178,8 @@ email_entry = tk.Entry(
     font=("Tahoma", 14),
     width=25,
     show=""
-).place(relx=0.5, rely=0.4, anchor = "center")
+)
+email_entry.place(relx=0.5, rely=0.4, anchor = "center")
 
 
 tk.Label(
@@ -140,14 +194,16 @@ password_entry = tk.Entry(
     font=("Tahoma", 14),
     width=25,
     show="*"
-).place(relx=0.5, rely=0.55, anchor = "center")
+)
+password_entry.place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     login_page,
     text="Log In",
     font=("Tahoma", 12),
     bg="#180B6D",
-    fg="white"
+    fg="white",
+    command = login
 ).place(relx=0.5, rely=0.6, anchor ="center")
 
 
@@ -181,7 +237,8 @@ email_entry2 = tk.Entry(
     font=("Tahoma", 14),
     width=25,
     show=""
-).place(relx=0.5, rely=0.4, anchor = "center")
+)
+email_entry2.place(relx=0.5, rely=0.4, anchor = "center")
 
 tk.Label(
     register_page,
@@ -195,14 +252,16 @@ password_entry2 = tk.Entry(
     font=("Tahoma", 14),
     width=25,
     show="*"
-).place(relx=0.5, rely=0.55, anchor = "center")
+)
+password_entry2.place(relx=0.5, rely=0.55, anchor = "center")
 
 tk.Button(
     register_page,
     text="Create Account",
     font=("Tahomba", 12),
      bg="#180B6D",
-    fg="white"
+    fg="white",
+    command = create_account
 ).place(relx=0.5, rely=0.65, anchor = "center")
 
 tk.Button(
@@ -214,4 +273,3 @@ tk.Button(
 ).place(relx=0.5, rely=0.7, anchor ="center")
 show_page(start_page)
 root.mainloop()
-

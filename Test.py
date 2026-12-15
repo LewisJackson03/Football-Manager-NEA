@@ -23,7 +23,7 @@ def create_account():
     if email == "" or password == "":
         messagebox.showerror("Please fill in email and password")
         return
-    users = load_users
+    users = load_users()
     if email in users:
         messagebox.showererror("Email has already been used")
         return
