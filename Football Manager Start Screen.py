@@ -4,6 +4,7 @@ from tkinter import messagebox
 import json
 import os
 
+
 user_file= "user.json"
 def load_users():
     if os.path.exists(user_file):
@@ -23,8 +24,8 @@ def create_account():
         return
     users = load_users()
     if email in users:
-        messagebox.showererror("Error", "Email has already been used")
-        return
+        messagebox.showerror("Error", "Email has already been used")
+        return 2
     users[email] = {
         "email": email,
         "password": password
@@ -55,17 +56,22 @@ def login():
         messagebox.showerror("Error", "Account with email doesn't exist")
 
  
+def register():
+    if create_account() !=2:
+        show_page(team_select_page)
+
 root = tk.Tk()
 root.title("Football Manager")
 root.geometry("1960x1080")
 root.configure(bg="#10002B")
 
 
-
+screen_width = root.winfo_screenwidth()
+screen_height = root.winfo_screenheight()
 
 start_page =tk.Frame(root)
 image = Image.open("stadium2.png")
-image = image.resize((1960, 1080))
+image = image.resize((screen_width, screen_height))
 background_image = ImageTk.PhotoImage(image)
 background = tk.Label(start_page, image=background_image)
 background.place(x=0, y=0, relwidth=1, relheight=1)
@@ -74,6 +80,14 @@ background.lower()
 account_page = tk.Frame(root,bg="#180B6D")
 login_page = tk.Frame(root,bg="#180B6D")
 register_page = tk.Frame(root,bg="#180B6D")
+
+team_select_page = tk.Frame(root)
+image2 = Image.open("TeamSelectBackground.png")
+image2 = image2.resize((screen_width, screen_height))
+background_image2 = ImageTk.PhotoImage(image2)
+background2 = tk.Label(team_select_page, image=background_image2)
+background2.place(x=0, y=0, relwidth=1, relheight=1, )
+background2.lower()
 
 def show_page(page):
     start_page.place_forget()
@@ -261,7 +275,7 @@ tk.Button(
     font=("Tahomba", 12),
      bg="#180B6D",
     fg="white",
-    command = create_account
+    command = register
 ).place(relx=0.5, rely=0.65, anchor = "center")
 
 tk.Button(
